@@ -1,0 +1,43 @@
+hydra:
+  searchpath:
+    - file://verl/trainer/config
+
+defaults:
+  - graphgpo_trainer
+  - _self_
+
+algorithm:
+  gigpo:
+    # Defaults for callers of the previous shared trainer. The GiGPO scripts
+    # set these fields explicitly under algorithm.gigpo.
+    step_advantage_w: ${algorithm.graphgpo.step_advantage_w}
+    mode: ${algorithm.graphgpo.mode}
+  hgpo:
+    mode: "mean_std_norm"
+    weight_type: "length"
+    length_weight_alpha: 1.0
+    base_group: false
+  crebo:
+    step_advantage_w: 5.0
+    episode_advantage_w: 1.0
+    mode: mean_std_norm
+    bellman_gamma: 0.98
+    # Exact empirical Bellman fixed point (fixed-point solution).
+    backup_depth: -1
+    std_floor: 0.1
+    min_anchor_count: 2
+    min_action_count: 1
+    ridge: 0.000001
+    action_key: text_actions
+    terminal_success: success
+    terminal_failure: failure
+    diagnostics:
+      enable: False
+      dump_interval: 10
+      dump_dir: null
+      top_k: 20
+      print_top_k: 0
+      max_text_chars: 240
+
+trainer:
+  project_name: crebo-main
